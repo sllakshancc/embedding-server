@@ -11,10 +11,14 @@ class EmbeddingRequest(BaseModel):
     input: Union[str, List[str]]
     model: str
 
+class UsageStats:
+    prompt_tokens: int = 0
+    total_tokens: int = 0
+
 @app.post("/v1/embeddings")
 def get_embeddings(request: EmbeddingRequest):
 
-    inputs = [request.input]
+    inputs = [request.input] if isinstance(request.input, str) else request.input
 
     embeddings = [model.encode(text).tolist() for text in inputs]
     
