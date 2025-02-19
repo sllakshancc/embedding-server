@@ -22,9 +22,24 @@ def get_embeddings(request: EmbeddingRequest):
 
     embeddings = [model.encode(text).tolist() for text in inputs]
     
-
+    response = {
+        "object": "list",
+        "data": [
+            {
+                "object": "embedding",
+                "index": i,
+                "embedding": emb
+            }
+            for i, emb in enumerate(embeddings)
+        ],
+        "model": request.model,
+        "usage": {
+            "prompt_tokens": 0,  
+            "total_tokens": 0  
+        }
+    }
     
-    return embeddings
+    return response
 
 if __name__ == "__main__":
     import uvicorn
